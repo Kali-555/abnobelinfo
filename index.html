@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdullah Al Nobel - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 280px;
+            height: 100vh;
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            padding: 2rem;
+            z-index: 100;
+            border-right: 2px solid #00ff88;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: #0a0a0a;
+            overflow: hidden;
+            border: 3px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .sidebar h1 {
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sidebar .subtitle {
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+        }
+
+        .sidebar nav li {
+            margin: 1rem 0;
+        }
+
+        .sidebar nav a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            padding: 0.8rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar nav a:hover {
+            background: rgba(0, 255, 136, 0.1);
+            border-left: 3px solid #00ff88;
+            transform: translateX(5px);
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 3rem;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            animation: slideIn 0.8s ease;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #00ff88, #00d4ff);
+        }
+
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #00ff88, #00d4ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: #aaa;
+            max-width: 700px;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            border-color: #00ff88;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .info-card .icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card h3 {
+            color: #00ff88;
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .skill-category:hover {
+            border-color: #00d4ff;
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+
+        .skill-category h3 {
+            color: #00d4ff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00ff88;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #00ff88;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #00ff88, #00d4ff);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #333;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3.5rem;
+            top: 2rem;
+            width: 15px;
+            height: 15px;
+            background: #00ff88;
+            border-radius: 50%;
+            border: 3px solid #0a0a0a;
+        }
+
+        .timeline-item h3 {
+            color: #00ff88;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-item .meta {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .languages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .language-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        .language-name {
+            font-size: 1.5rem;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .proficiency {
+            color: #888;
+            margin-bottom: 1rem;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: #333;
+        }
+
+        .dot.active {
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .hobby-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            border-color: #ff00ff;
+            box-shadow: 0 15px 40px rgba(255, 0, 255, 0.3);
+        }
+
+        .hobby-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            filter: grayscale(0.5);
+            transition: all 0.3s;
+        }
+
+        .hobby-card:hover .hobby-icon {
+            filter: grayscale(0);
+            transform: scale(1.2);
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            color: #0a0a0a;
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.5);
+        }
+
+        .achievements {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .achievement-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #00ff88;
+            transition: all 0.3s;
+        }
+
+        .achievement-card:hover {
+            transform: translateX(10px);
+            border-left-color: #ff00ff;
+        }
+
+        .achievement-card h3 {
+            color: #00ff88;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.2);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+                padding: 2rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="profile-img">
+            <img src="file:///C:/Users/USER/Desktop/Generated Image October 06, 2025 - 6_11PM.png" alt="Abdullah Al Nobel" onerror="this.parentElement.innerHTML='AN';">
+        </div>
+        <h1>Abdullah Al Nobel</h1>
+        <p class="subtitle">Robotics Enthusiast & Developer</p>
+        <nav>
+            <ul>
+                <li><a href="#home">🏠 Home</a></li>
+                <li><a href="#about">👤 About</a></li>
+                <li><a href="#skills">💻 Skills</a></li>
+                <li><a href="#education">🎓 Education</a></li>
+                <li><a href="#achievements">🏆 Achievements</a></li>
+                <li><a href="#hobbies">🎯 Hobbies</a></li>
+                <li><a href="#contact">📧 Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section id="home" class="hero-section section">
+            <h1 class="hero-title">Hi, I'm Abdullah Al Nobel</h1>
+            <p class="hero-description">
+                A passionate Telecommunications Technology student and robotics enthusiast from Bangladesh. 
+                I lead innovative projects, win national competitions, and constantly push the boundaries of technology and creativity.
+            </p>
+            <div class="contact-buttons">
+                <a href="mailto:abnobel.info@gmail.com" class="contact-btn">
+                    📧 Email Me
+                </a>
+                <a href="tel:+8801580503980" class="contact-btn">
+                    📱 Call Me
+                </a>
+                <a href="https://linkedin.com/in/abnobel-info" target="_blank" class="contact-btn">
+                    💼 LinkedIn
+                </a>
+                <a href="https://pin.it/1w1LCeM4f" target="_blank" class="contact-btn">
+                    🎨 Portfolio
+                </a>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2 class="section-title">About Me</h2>
+            <p class="hero-description">
+                Currently pursuing a Diploma in Telecommunications Technology at Feni Govt. Computer Institute, 
+                I am dedicated to contributing my technical, creative, and analytical skills in progressive organizations 
+                while continuing to grow through innovation and teamwork.
+            </p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">📍</div>
+                    <h3>Location</h3>
+                    <p>Dhaka, Bangladesh</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🩸</div>
+                    <h3>Blood Group</h3>
+                    <p>A+</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🇧🇩</div>
+                    <h3>Nationality</h3>
+                    <p>Bangladeshi</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">💪</div>
+                    <h3>Health</h3>
+                    <p>Medically Fit</p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">💼</div>
+                    <h3>Status</h3>
+                    <p>Student & Part-Time Employee</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title">Technical & Creative Skills</h2>
+            <div class="skills-container">
+                <div class="skill-category">
+                    <h3>🎨 Design & Media</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Graphic Design</span>
+                        <span class="skill-tag">Illustration</span>
+                        <span class="skill-tag">Video Editing</span>
+                        
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>💻 Programming</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">C</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">HTML</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🤖 Robotics & Hardware</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Arduino</span>
+                        <span class="skill-tag">ESP32</span>
+                        <span class="skill-tag">STM32</span>
+                        <span class="skill-tag">Circuit Design</span>
+                        <span class="skill-tag">Product Development</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>📊 Business Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">MS Word</span>
+                        <span class="skill-tag">MS Excel</span>
+                        <span class="skill-tag">MS PowerPoint</span>
+                        <span class="skill-tag">Digital Marketing</span>
+                        <span class="skill-tag">SEO</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🤖 AI & Modern Tech</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AI Prompt Engineering</span>
+                        <span class="skill-tag">AI Tools Mastery</span>
+                        <span class="skill-tag">Product Research</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>🔧 IT & Support</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Troubleshooting</span>
+                        <span class="skill-tag">Hardware Setup</span>
+                        <span class="skill-tag">Network Maintenance</span>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title" style="margin-top: 4rem;">Languages</h2>
+            <div class="languages-grid">
+                <div class="language-card">
+                    <div class="language-name">Bangla</div>
+                    <div class="proficiency">Native</div>
+                    <div class="dots">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                    </div>
+                </div>
+                <div class="language-card">
+                    <div class="language-name">English</div>
+                    <div class="proficiency">Fluent</div>
+                    <div class="dots">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+                <div class="language-card">
+                    <div class="language-name">Hindi</div>
+                    <div class="proficiency">Fluent</div>
+                    <div class="dots">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+                <div class="language-card">
+                    <div class="language-name">Deutsch</div>
+                    <div class="proficiency">Basic</div>
+                    <div class="dots">
+                        <span class="dot active"></span>
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="section">
+            <h2 class="section-title">Education</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>Diploma in Engineering</h3>
+                    <div class="meta">Telecommunications Technology | 2023-2025</div>
+                    <p><strong>Institution:</strong> Feni Govt. Computer Institute</p>
+                    <p><strong>Board:</strong> Bangladesh Technical Education Board (BTEB)</p>
+                    <p><strong>Status:</strong> Currently Enrolled</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>S.S.C. (Secondary School Certificate)</h3>
+                    <div class="meta">Computer Science | 2022</div>
+                    <p><strong>Institution:</strong> Shaheen Academy School & College</p>
+                    <p><strong>Board:</strong> Bangladesh Technical Education Board (BTEB)</p>
+                    <p><strong>Result:</strong> GPA 4.04 (out of 5)</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="achievements" class="section">
+            <h2 class="section-title">Achievements & Activities</h2>
+            <div class="achievements">
+                <div class="achievement-card">
+                    <h3>🏆 National Robotics Champion</h3>
+                    <p><strong>Achievement:</strong> Winner of multiple National Robotics Competitions</p>
+                    <p><strong>Leadership Role:</strong> Currently serving as Head of the Robotics Club</p>
+                    <p>Leading team projects, mentoring members, and building innovative robotic systems that push technological boundaries.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>🎤 Debate Excellence</h3>
+                    <p>Active participant in inter-college debate competitions, developing strong communication, critical thinking, and analytical skills through competitive discourse.</p>
+                </div>
+                <div class="achievement-card">
+                    <h3>🤝 Community Leadership</h3>
+                    <p>Regularly involved in community service and volunteer activities, promoting teamwork, social awareness, and positive impact in the local community.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="hobbies" class="section">
+            <h2 class="section-title">Hobbies & Interests</h2>
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <div class="hobby-icon">🤖</div>
+                    <h3>Robotics</h3>
+                    <p>Building and experimenting with automation</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">🎨</div>
+                    <h3>Graphic Design</h3>
+                    <p>Crafting digital and visual content</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">🖌️</div>
+                    <h3>Illustration</h3>
+                    <p>Expressing creativity through digital art</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">✈️</div>
+                    <h3>Traveling</h3>
+                    <p>Exploring cultures and new experiences</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">📚</div>
+                    <h3>Lifelong Learning</h3>
+                    <p>Constantly improving skills and knowledge</p>
+                </div>
+                <div class="hobby-card">
+                    <div class="hobby-icon">🧠</div>
+                    <h3>AI Tools Mastery</h3>
+                    <p>Exploring AI-based platforms</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="hero-description">
+                I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. 
+                Feel free to reach out through any of the following channels!
+            </p>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="icon">📧</div>
+                    <h3>Email</h3>
+                    <p><a href="mailto:abnobel.info@gmail.com" style="color: #00ff88; text-decoration: none;">abnobel.info@gmail.com</a></p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">📱</div>
+                    <h3>Phone</h3>
+                    <p><a href="tel:+8801580503980" style="color: #00ff88; text-decoration: none;">+880 1580 503 980</a></p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <p><a href="https://linkedin.com/in/abnobel-info" target="_blank" style="color: #00ff88; text-decoration: none;">linkedin.com/in/abnobel-info</a></p>
+                </div>
+                <div class="info-card">
+                    <div class="icon">🎨</div>
+                    <h3>Portfolio</h3>
+                    <p><a href="https://pin.it/1w1LCeM4f" target="_blank" style="color: #00ff88; text-decoration: none;">View My Work</a></p>
+                </div>
+            </div>
+        </section>
+
+        <footer style="text-align: center; padding: 3rem 0; border-top: 1px solid #333; margin-top: 4rem;">
+            <p style="color: #888;">&copy; 2025 Abdullah Al Nobel. All Rights Reserved.</p>
+            <p style="color: #555; margin-top: 0.5rem;">Innovating Today, Building Tomorrow</p>
+        </footer>
+    </main>
+
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        const sections = document.querySelectorAll('.section');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
